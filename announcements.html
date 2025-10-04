@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements - KL University Alumni</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1A0000 50%, #DC2626 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .main-container {
+            width: 384px;
+            height: 852px;
+            position: relative;
+            background: #ffffff;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #DC143C, #220606);
+            position: relative;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(to left, rgba(255, 255, 255, 0.3), transparent);
+            pointer-events: none;
+        }
+        
+        .back-button {
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-button img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+        }
+        
+        .header-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+        
+        .header-logo {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+        
+        .header-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Sidebar Icon (Menu Button) */
+        .sidebar-icon {
+            position: absolute;
+            top: 100px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 1000;
+            border-radius: 10px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-icon:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.05);
+        }
+        
+        .sidebar-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Sidebar Close Button */
+        .sidebar-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 4px;
+            opacity: 1;
+        }
+        
+        .sidebar-close img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: absolute;
+            left: -100%;
+            top: 90px;
+            width: 240px;
+            height: 760px;
+            background: rgba(9, 2, 2, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .sidebar.open {
+            left: 0;
+        }
+        
+        .sidebar-header {
+            padding: 50px 18px 20px;
+            
+        }
+        
+        .sidebar-title {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.2;
+        }
+        
+        .sidebar-title .me {
+            color: #fa1515;
+            opacity: 0.8;
+        }
+        
+        .sidebar-title .nu {
+            color: white;
+        }
+        
+        /* Sidebar Menu */
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 24px;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #d4d4d8;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.2;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .menu-item:hover {
+            color: white;
+        }
+        
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        
+        .menu-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .menu-text {
+            opacity: 1;
+            white-space: nowrap;
+        }
+        
+        /* Sidebar Home Button */
+        .sidebar-home {
+            position: absolute;
+            bottom: 90px;
+            left: 18px;
+            right: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 15px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: rgba(220, 20, 60, 0.1);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+        }
+        
+        .sidebar-home:hover {
+            background: rgba(220, 20, 60, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .home-text {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+        
+        /* Sidebar Logout */
+        .sidebar-logout {
+            position: absolute;
+            bottom: 30px;
+            left: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            background: transparent;
+            border: none;
+            outline: none;
+        }
+        
+        .sidebar-logout:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .sidebar-logout:active {
+            transform: translateY(0);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .logout-icon {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .logout-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: filter 0.2s ease;
+        }
+        
+        .sidebar-logout:hover .logout-icon img {
+            filter: brightness(1.2);
+        }
+        
+        .logout-text {
+            color: #d4d4d8;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-logout:hover .logout-text {
+            color: white;
+        }
+        
+        /* Content Area */
+        .content-area {
+            position: absolute;
+            top: 146px;
+            left: 0;
+            width: 100%;
+            bottom: 1px;
+            padding: 20px;
+            overflow-y: auto;
+            box-sizing: border-box;
+            /* Hide scrollbar */
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .content-area::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Announcement Cards */
+        .announcements-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .announcement-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #DC143C;
+        }
+        
+        .announcement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .announcement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .announcement-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.3;
+            flex: 1;
+        }
+        
+        .announcement-date {
+            font-size: 12px;
+            color: #6c757d;
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+        
+        .announcement-category-tag {
+            display: inline-block;
+            background: #DC143C;
+            color: white;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .announcement-description {
+            color: #495057;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .announcement-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-button {
+            background: #DC143C;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .action-button:hover {
+            background: #b01030;
+            transform: scale(1.02);
+        }
+        
+        .action-button.secondary {
+            background: #6c757d;
+        }
+        
+        .action-button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state img {
+            width: 80px;
+            height: 80px;
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Announcement Detail Overlay */
+        .announcement-detail-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+        
+        .announcement-detail-modal {
+            background: white;
+            border-radius: 12px;
+            width: 350px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .detail-header {
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+            color: white;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            position: relative;
+        }
+        
+        .detail-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s ease;
+        }
+        
+        .detail-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .detail-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.3;
+            padding-right: 40px;
+        }
+        
+        .detail-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .detail-content {
+            padding: 25px;
+        }
+        
+        .detail-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #495057;
+            margin-bottom: 20px;
+        }
+        
+        .detail-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .detail-info-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-info-label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .detail-info-value {
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .detail-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .detail-action-button {
+            flex: 1;
+            background: #DC143C;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .detail-action-button:hover {
+            background: #b01030;
+        }
+        
+        .detail-action-button.secondary {
+            background: #6c757d;
+        }
+        
+        .detail-action-button.secondary:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="back-button" onclick="goBack()">
+                    <img src="src/assets/images/student_page_images/back_arrow.svg" alt="Back">
+                </button>
+                <div class="header-title" id="page-title">Announcements</div>
+            </div>
+            <div class="header-logo">
+                <img src="src/assets/images/student_page_images/kl-logo.svg" alt="KL University">
+            </div>
+        </div>
+
+        <!-- Sidebar Icon (Menu Button) -->
+        <div class="sidebar-icon" onclick="toggleSidebar()">
+            <img id="sidebarIcon" src="src/assets/images/student_page_images/sidebar.svg" alt="Menu">
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-close" onclick="closeSidebar()">
+                <img src="src/assets/images/student_page_images/opened_sidebar.svg" alt="Close">
+            </div>
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <span class="me">Me</span><span class="nu">nu</span>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <div class="menu-item" onclick="showSection('forum')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/public_forum_icon.svg" alt="Public Forum">
+                        </div>
+                        <span class="menu-text">Public Forum</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="menu-item" onclick="showSection('announcements')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/announcements_icon.svg" alt="Announcements">
+                        </div>
+                        <span class="menu-text">Announcements</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="menu-item" onclick="showSection('updates')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/updates_icon.svg" alt="Updates">
+                        </div>
+                        <span class="menu-text">Updates</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="menu-item" onclick="showSection('club-updates')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/club_icon.svg" alt="Club Updates">
+                        </div>
+                        <span class="menu-text">Club Updates</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="menu-item" onclick="showSection('faculty-cabins')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/faculty_cabin_icon.svg" alt="Faculty Cabins">
+                        </div>
+                        <span class="menu-text">Faculty Cabins</span>
+                    </div>
+                </li>
+            </ul>
+            
+            <!-- Home Button -->
+            <div class="sidebar-home" onclick="goHome()">
+                <span class="home-text">🏠 Back to Home</span>
+            </div>
+            
+            <div class="sidebar-logout" onclick="logout()">
+                <div class="logout-icon">
+                    <img src="src/assets/images/student_page_images/logout_icon.svg" alt="Logout">
+                </div>
+                <span class="logout-text">Logout</span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="announcements-grid" id="announcements-container">
+                <!-- Announcements will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Announcement Detail Overlay -->
+        <div class="announcement-detail-overlay" id="announcement-detail-overlay">
+            <div class="announcement-detail-modal" id="announcement-detail-modal">
+                <!-- Detail content will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Logout Modal -->
+        <div id="logout-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <p>Are you sure you want to logout?</p>
+                <div class="modal-buttons">
+                    <button id="logout-yes">Yes</button>
+                    <button id="logout-no">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample announcements data
+        const announcements = [
+            {
+                id: 1,
+                title: "Alumni Meet 2024 - Save the Date",
+                description: "Join us for the biggest alumni gathering of the year! Network with fellow graduates, enjoy cultural performances, and celebrate our shared KL University legacy.",
+                category: "events",
+                date: "2024-12-15",
+                urgent: false
+            },
+            {
+                id: 2,
+                title: "New Alumni Portal Launch",
+                description: "We're excited to announce the launch of our new alumni portal with enhanced features including job board, mentorship matching, and digital networking tools.",
+                category: "administrative",
+                date: "2024-11-01",
+                urgent: false
+            },
+            {
+                id: 3,
+                title: "Scholarship Applications Open",
+                description: "Applications are now open for the KL University Alumni Scholarship Program. Support the next generation of students with your contributions and nominations.",
+                category: "academic",
+                date: "2024-10-25",
+                urgent: true
+            },
+            {
+                id: 4,
+                title: "Career Fair - Tech Industry Focus",
+                description: "Exclusive career fair for KL University alumni in the technology sector. Leading companies will be recruiting for senior positions. Register now!",
+                category: "events",
+                date: "2024-11-20",
+                urgent: false
+            },
+            {
+                id: 5,
+                title: "Alumni Directory Update Required",
+                description: "Please update your contact information in the alumni directory to stay connected with the community and receive important updates.",
+                category: "administrative",
+                date: "2024-10-15",
+                urgent: true
+            },
+            {
+                id: 6,
+                title: "Guest Lecture Series - Industry Leaders",
+                description: "Monthly guest lecture series featuring successful KL University alumni sharing insights from their professional journey. Open to all alumni.",
+                category: "academic",
+                date: "2024-11-05",
+                urgent: false
+            },
+            {
+                id: 7,
+                title: "Homecoming Weekend Celebrations",
+                description: "Mark your calendars for Homecoming Weekend! Three days of festivities including campus tours, sports events, and the annual gala dinner.",
+                category: "events",
+                date: "2024-12-01",
+                urgent: false
+            },
+            {
+                id: 8,
+                title: "Alumni Excellence Awards Nominations",
+                description: "Nominate outstanding alumni for the Annual Excellence Awards. Categories include Professional Achievement, Community Service, and Innovation Leadership.",
+                category: "administrative",
+                date: "2024-10-30",
+                urgent: false
+            }
+        ];
+
+        let selectedCategory = 'all';
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarIcon = document.getElementById('sidebarIcon');
+            
+            if (sidebar.classList.contains('open')) {
+                closeSidebar();
+            } else {
+                sidebar.classList.add('open');
+                sidebarIcon.src = 'src/assets/images/student_page_images/opened_sidebar.svg';
+                sidebarIcon.alt = 'Close Menu';
+            }
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarIcon = document.getElementById('sidebarIcon');
+            
+            sidebar.classList.remove('open');
+            sidebarIcon.src = 'src/assets/images/student_page_images/sidebar.svg';
+            sidebarIcon.alt = 'Menu';
+        }
+
+        function selectCategory(category) {
+            selectedCategory = category;
+            
+            // Update selected category in sidebar
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.target.closest('.category-item').classList.add('selected');
+            
+            // Filter and render announcements
+            renderAnnouncements();
+            
+            // Close sidebar on mobile
+            closeSidebar();
+        }
+
+        function renderAnnouncements() {
+            const container = document.getElementById('announcements-container');
+            let filteredAnnouncements = announcements;
+            
+            if (selectedCategory !== 'all') {
+                if (selectedCategory === 'urgent') {
+                    filteredAnnouncements = announcements.filter(ann => ann.urgent);
+                } else {
+                    filteredAnnouncements = announcements.filter(ann => ann.category === selectedCategory);
+                }
+            }
+            
+            if (filteredAnnouncements.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <img src="src/assets/images/student_page_images/empty_announcement.svg" alt="No announcements">
+                        <h3>No announcements found</h3>
+                        <p>There are currently no announcements in this category. Check back later for updates!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredAnnouncements.map(announcement => {
+                const date = new Date(announcement.date).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+                
+                return `
+                    <div class="announcement-card">
+                        <div class="announcement-header">
+                            <div class="announcement-title">${announcement.title}</div>
+                            <div class="announcement-date">${date}</div>
+                        </div>
+                        ${announcement.urgent ? '<div class="announcement-category-tag">URGENT</div>' : ''}
+                        <div class="announcement-category-tag">${announcement.category.toUpperCase()}</div>
+                        <div class="announcement-description">${announcement.description}</div>
+                        <div class="announcement-actions">
+                            <button class="action-button" onclick="readMore(${announcement.id})">Read More</button>
+                            <button class="action-button secondary" onclick="shareAnnouncement(${announcement.id})">Share</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function readMore(id) {
+            const announcement = announcements.find(ann => ann.id === id);
+            const overlay = document.getElementById('announcement-detail-overlay');
+            const modal = document.getElementById('announcement-detail-modal');
+            
+            const date = new Date(announcement.date).toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            modal.innerHTML = `
+                <div class="detail-header">
+                    <button class="detail-close" onclick="closeAnnouncementDetail()">&times;</button>
+                    <div class="detail-title">${announcement.title}</div>
+                    <div class="detail-meta">
+                        <span>📅 ${date}</span>
+                        <span>📂 ${announcement.category.toUpperCase()}</span>
+                        ${announcement.urgent ? '<span style="color: #FFD700;">⚠️ URGENT</span>' : ''}
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <div class="detail-description">${announcement.description}</div>
+                    <div class="detail-info">
+                        <div class="detail-info-item">
+                            <span class="detail-info-label">Published:</span>
+                            <span class="detail-info-value">${date}</span>
+                        </div>
+                        <div class="detail-info-item">
+                            <span class="detail-info-label">Category:</span>
+                            <span class="detail-info-value">${announcement.category.charAt(0).toUpperCase() + announcement.category.slice(1)}</span>
+                        </div>
+                        <div class="detail-info-item">
+                            <span class="detail-info-label">Priority:</span>
+                            <span class="detail-info-value">${announcement.urgent ? 'High (Urgent)' : 'Normal'}</span>
+                        </div>
+                        <div class="detail-info-item">
+                            <span class="detail-info-label">ID:</span>
+                            <span class="detail-info-value">#${announcement.id.toString().padStart(3, '0')}</span>
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="detail-action-button" onclick="shareAnnouncement(${announcement.id})">Share</button>
+                        <button class="detail-action-button secondary" onclick="closeAnnouncementDetail()">Close</button>
+                    </div>
+                </div>
+            `;
+            
+            overlay.style.display = 'flex';
+        }
+        
+        function closeAnnouncementDetail() {
+            const overlay = document.getElementById('announcement-detail-overlay');
+            overlay.style.display = 'none';
+        }
+
+        function shareAnnouncement(id) {
+            const announcement = announcements.find(ann => ann.id === id);
+            if (navigator.share) {
+                navigator.share({
+                    title: announcement.title,
+                    text: announcement.description,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(`${announcement.title}\n${announcement.description}`);
+                alert('Announcement copied to clipboard!');
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+        
+        function showSection(section) {
+            console.log('showSection called with:', section); // Debug log
+            closeSidebar();
+            
+            // Handle navigation to different pages
+            if (section === 'club-updates') {
+                console.log('Navigating to club updates page'); // Debug log
+                window.location.href = 'club_updates_page.html';
+                return;
+            }
+            
+            if (section === 'updates') {
+                console.log('Navigating to updates page'); // Debug log
+                window.location.href = 'updates.html';
+                return;
+            }
+            
+            if (section === 'announcements') {
+                console.log('Already on announcements page'); // Debug log
+                // Already on announcements page, just close sidebar
+                return;
+            }
+            
+            // For other sections, go back to homepage and show section
+            console.log('Navigating to homepage with section:', section); // Debug log
+            localStorage.setItem('pendingSection', section);
+            window.location.href = 'homepage.html';
+        }
+        
+        function goHome() {
+            window.location.href = 'homepage.html';
+        }
+        
+        function logout() {
+            const modal = document.getElementById('logout-modal');
+            modal.style.display = 'flex';
+
+            document.getElementById('logout-yes').onclick = function() {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login-screen.html';
+            };
+
+            document.getElementById('logout-no').onclick = function() {
+                modal.style.display = 'none';
+            };
+
+            // Close modal when clicking outside
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+
+        // Initialize page when loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            renderAnnouncements();
+        });
+    </script>
+</body>
+</html>

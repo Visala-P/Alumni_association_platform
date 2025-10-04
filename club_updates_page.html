@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Updates - KL University Alumni</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1A0000 50%, #DC2626 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .main-container {
+            width: 384px;
+            height: 852px;
+            position: relative;
+            background: #ffffff;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #DC143C, #220606);
+            position: relative;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(to left, rgba(255, 255, 255, 0.3), transparent);
+            pointer-events: none;
+        }
+        
+        .back-button {
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-button img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .sidebar-home {
+            position: absolute;
+            bottom: 90px;
+            left: 18px;
+            right: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 15px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: rgba(220, 20, 60, 0.1);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+        }
+        
+        .sidebar-logout {
+            position: absolute;
+            bottom: 30px;
+            left: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            background: transparent;
+            border: none;
+            outline: none;
+        }
+        
+        .sidebar-logout:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .sidebar-logout:active {
+            transform: translateY(0);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .logout-icon {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .logout-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: filter 0.2s ease;
+        }
+        
+        .sidebar-logout:hover .logout-icon img {
+            filter: brightness(1.2);
+        }
+        
+        .logout-text {
+            color: #d4d4d8;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-logout:hover .logout-text {
+            color: white;
+        }
+        
+        .sidebar-home:hover {
+            background: rgba(220, 20, 60, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .home-text {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-left: 20px;
+        }
+        
+        .header-logo {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+        
+        .header-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Sidebar Icon (Menu Button) */
+        .sidebar-icon {
+            position: absolute;
+            top: 98px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 1000;
+            border-radius: 10px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-icon:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.05);
+        }
+        
+        .sidebar-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Sidebar Close Button */
+        .sidebar-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 4px;
+            opacity: 1;
+        }
+        
+        .sidebar-close img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+    
+        /* Sidebar Styles */
+        .sidebar {
+            position: absolute;
+            top: 90px;
+            left: 10px;
+            width: 230px;
+            height: 760px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 5px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+            z-index: 2000;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .sidebar.open {
+            display: block;
+        }
+        
+
+        
+        .sidebar-header {
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .sidebar-title {
+            color: #d4d4d8;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 5px;
+        }
+        
+        .red-text {
+            color: #DC143C;
+        }
+        
+        .sidebar-subtitle {
+            color: #d4d4d8;
+            font-size: 14px;
+        }
+        
+        .sidebar-content {
+            padding: 20px 0;
+        }
+        
+        .club-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .club-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .club-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .club-item.active {
+            background: rgba(220, 20, 60, 0.2);
+            border-right: 3px solid #DC143C;
+        }
+        
+        .club-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            opacity: 0.8;
+        }
+        
+        .club-name {
+            color: #d4d4d8;
+            font-size: 16px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+        }
+        
+
+        
+        /* Content Area */
+        .content-area {
+            position: absolute;
+            top: 150px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 20px;
+            /* Hide scrollbar for all browsers */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* Internet Explorer 10+ */
+        }
+        
+        /* Hide scrollbar for WebKit browsers (Chrome, Safari, Edge) */
+        .content-area::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Club Posts */
+        .club-post {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid #e5e5e5;
+            transition: all 0.3s ease;
+        }
+        
+        .club-post:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .post-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .club-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .post-info {
+            flex: 1;
+        }
+        
+        .club-name-display {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+        
+        .post-time {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .post-content {
+            padding: 16px 20px;
+        }
+        
+        .post-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .post-description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .tag {
+            background: rgba(220, 20, 60, 0.1);
+            color: #DC143C;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .post-actions {
+            padding: 12px 20px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .action-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #666;
+            transition: all 0.2s ease;
+        }
+        
+        .action-button:hover {
+            background: rgba(220, 20, 60, 0.05);
+            color: #DC143C;
+        }
+        
+        .action-button.liked {
+            color: #DC143C;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .empty-state p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* Loading State */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #DC143C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Icon -->
+        <div class="sidebar-icon" onclick="toggleSidebar()">
+            <img id="sidebarIcon" src="src/assets/images/student_page_images/sidebar.svg" alt="Menu">
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-close" onclick="closeSidebar()">
+                <img src="src/assets/images/student_page_images/opened_sidebar.svg" alt="Close">
+            </div>
+            <div class="sidebar-header">
+                <div class="sidebar-title"><span class="red-text">Clu</span>bs</div>
+                <div class="sidebar-subtitle">KL University</div>
+            </div>
+            
+            <div class="sidebar-content">
+                <ul class="club-list">
+                    <li>
+                        <button class="club-item active" onclick="selectClub('all')">
+                            <img src="src/assets/images/student_page_images/club_icon.svg" alt="All Clubs" class="club-icon">
+                            <span class="club-name">All Clubs</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="club-item" onclick="selectClub('club1')">
+                            <img src="src/assets/images/student_page_images/club_icon.svg" alt="Club1" class="club-icon">
+                            <span class="club-name">Club1</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="club-item" onclick="selectClub('club2')">
+                            <img src="src/assets/images/student_page_images/club_icon.svg" alt="Club2" class="club-icon">
+                            <span class="club-name">Club2</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="club-item" onclick="selectClub('club3')">
+                            <img src="src/assets/images/student_page_images/club_icon.svg" alt="Club3" class="club-icon">
+                            <span class="club-name">Club3</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="club-item" onclick="selectClub('club4')">
+                            <img src="src/assets/images/student_page_images/club_icon.svg" alt="Club4" class="club-icon">
+                            <span class="club-name">Club4</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="club-item" onclick="selectClub('club5')">
+                            <img src="src/assets/images/student_page_images/club_icon.svg" alt="Club5" class="club-icon">
+                            <span class="club-name">Club5</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Home Button -->
+            <div class="sidebar-home" onclick="goHome()">
+                <span class="home-text">🏠 Back to Home</span>
+            </div>
+            
+            <!-- Logout Button -->
+            <div class="sidebar-logout" onclick="logout()">
+                <div class="logout-icon">
+                    <img src="src/assets/images/student_page_images/logout_icon.svg" alt="Logout">
+                </div>
+                <span class="logout-text">Logout</span>
+            </div>
+
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="back-button" onclick="goBack()">
+                    <img src="src/assets/images/student_page_images/back_arrow.svg" alt="Back">
+                </button>
+                <div class="header-title" id="page-title">Club Updates</div>
+            </div>
+            <div class="header-logo">
+                <img src="src/assets/images/student_page_images/kl-logo.svg" alt="KL University">
+            </div>
+        </div>
+        
+        <!-- Content Area -->
+        <div class="content-area">            
+            <!-- Posts Container -->
+            <div id="posts-container">
+                <!-- Loading State -->
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                </div>
+                
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div id="logout-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <p>Are you sure you want to logout?</p>
+            <div class="modal-buttons">
+                <button id="logout-yes">Yes</button>
+                <button id="logout-no">No</button>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        /* Logout Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 100%);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            max-width: 350px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content p {
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-buttons button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #logout-yes {
+            background: linear-gradient(135deg, #DC2626, #B91C1C);
+            color: white;
+        }
+
+        #logout-yes:hover {
+            background: linear-gradient(135deg, #B91C1C, #991B1B);
+            transform: translateY(-1px);
+        }
+
+        #logout-no {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        #logout-no:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+    </style>
+
+    <script>
+        // Sample club posts data
+        const clubPosts = [
+            // Club1 Posts
+            {
+                id: 1,
+                clubName: "Club1",
+                clubAvatar: "C1",
+                postTime: "2 hours ago",
+                title: "Welcome to Club1 - Tech Innovation Hub",
+                description: "Join us for exciting tech projects, coding competitions, and innovation workshops. We're building the future of technology at KLU!",
+                tags: ["tech", "innovation", "coding"],
+                club: "club1",
+                likes: 45,
+                comments: 12,
+                liked: false
+            },
+            {
+                id: 2,
+                clubName: "Club1",
+                clubAvatar: "C1",
+                postTime: "1 day ago",
+                title: "Hackathon 2024 Registration Open",
+                description: "Register now for our annual hackathon! Build innovative solutions, win prizes worth ₹50,000, and network with industry experts.",
+                tags: ["hackathon", "competition", "prizes"],
+                club: "club1",
+                likes: 67,
+                comments: 18,
+                liked: true
+            },
+            // Club2 Posts
+            {
+                id: 3,
+                clubName: "Club2",
+                clubAvatar: "C2",
+                postTime: "3 hours ago",
+                title: "Cultural Fest - Kaleidoscope 2024",
+                description: "Get ready for three days of non-stop entertainment! Dance, music, drama, and art competitions. Show your creative talents!",
+                tags: ["cultural", "fest", "dance", "music"],
+                club: "club2",
+                likes: 89,
+                comments: 25,
+                liked: false
+            },
+            {
+                id: 4,
+                clubName: "Club2",
+                clubAvatar: "C2",
+                postTime: "2 days ago",
+                title: "Art Exhibition Opening Ceremony",
+                description: "Showcase of student artwork, photography, and digital art. Join us for the opening ceremony this Friday evening.",
+                tags: ["art", "exhibition", "photography"],
+                club: "club2",
+                likes: 34,
+                comments: 8,
+                liked: false
+            },
+            // Club3 Posts
+            {
+                id: 5,
+                clubName: "Club3",
+                clubAvatar: "C3",
+                postTime: "4 hours ago",
+                title: "Inter-College Sports Tournament",
+                description: "KLU vs top engineering colleges across the state. Cricket, football, basketball, and more. Come support our teams!",
+                tags: ["sports", "tournament", "cricket"],
+                club: "club3",
+                likes: 56,
+                comments: 14,
+                liked: true
+            },
+            {
+                id: 6,
+                clubName: "Club3",
+                clubAvatar: "C3",
+                postTime: "1 week ago",
+                title: "Sports Equipment Distribution",
+                description: "Free sports equipment for all club members! Register now to get your cricket bat, football, or basketball.",
+                tags: ["sports", "equipment", "free"],
+                club: "club3",
+                likes: 42,
+                comments: 11,
+                liked: false
+            },
+            // Club4 Posts
+            {
+                id: 7,
+                clubName: "Club4",
+                clubAvatar: "C4",
+                postTime: "6 hours ago",
+                title: "Research Paper Writing Workshop",
+                description: "Learn academic writing from industry experts. Topics include citation methods, research methodology, and publication guidelines.",
+                tags: ["research", "academic", "workshop"],
+                club: "club4",
+                likes: 73,
+                comments: 19,
+                liked: false
+            },
+            {
+                id: 8,
+                clubName: "Club4",
+                clubAvatar: "C4",
+                postTime: "3 days ago",
+                title: "Guest Lecture Series",
+                description: "Weekly guest lectures by industry professionals and researchers. This week: 'Future of AI in Healthcare'",
+                tags: ["lecture", "AI", "healthcare"],
+                club: "club4",
+                likes: 61,
+                comments: 16,
+                liked: true
+            },
+            // Club5 Posts
+            {
+                id: 9,
+                clubName: "Club5",
+                clubAvatar: "C5",
+                postTime: "8 hours ago",
+                title: "Community Service Initiative",
+                description: "Join our community outreach program! We're organizing food drives, educational workshops for underprivileged children.",
+                tags: ["community", "service", "outreach"],
+                club: "club5",
+                likes: 95,
+                comments: 28,
+                liked: true
+            },
+            {
+                id: 10,
+                clubName: "Club5",
+                clubAvatar: "C5",
+                postTime: "5 days ago",
+                title: "Environmental Awareness Campaign",
+                description: "Help us make KLU campus greener! Tree plantation drive, waste management workshops, and eco-friendly initiatives.",
+                tags: ["environment", "green", "sustainability"],
+                club: "club5",
+                likes: 78,
+                comments: 22,
+                liked: false
+            }
+        ];
+        
+        let selectedClub = 'all';
+        let filteredPosts = [...clubPosts];
+        
+        function initializePage() {
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                renderPosts();
+            }, 1000);
+        }
+        
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            console.log('Toggle sidebar called, sidebar element:', sidebar);
+            
+            if (sidebar.classList.contains('open')) {
+                console.log('Closing sidebar');
+                closeSidebar();
+            } else {
+                console.log('Opening sidebar');
+                sidebar.classList.add('open');
+            }
+        }
+        
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            
+            sidebar.classList.remove('open');
+        }
+        
+        function selectClub(clubId) {
+            selectedClub = clubId;
+            
+            // Update active club in sidebar
+            document.querySelectorAll('.club-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.club-item').classList.add('active');
+            
+            // Update page title
+            const pageTitle = document.getElementById('page-title');
+            if (clubId === 'all') {
+                pageTitle.textContent = 'Club Updates';
+            } else {
+                pageTitle.textContent = clubId.charAt(0).toUpperCase() + clubId.slice(1) + ' Updates';
+            }
+            
+            // Filter posts by selected club
+            filterPostsByClub();
+            closeSidebar();
+        }
+        
+        function filterPostsByClub() {
+            if (selectedClub === 'all') {
+                filteredPosts = [...clubPosts];
+            } else {
+                filteredPosts = clubPosts.filter(post => post.club === selectedClub);
+            }
+            
+            renderPosts();
+        }
+        
+        function renderPosts() {
+            const container = document.getElementById('posts-container');
+            
+            if (filteredPosts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Posts Found</h3>
+                        <p>There are no club updates for the selected club.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredPosts.map(post => `
+                <div class="club-post" data-category="${post.club}">
+                    <div class="post-header">
+                        <div class="club-avatar">${post.clubAvatar}</div>
+                        <div class="post-info">
+                            <div class="club-name-display">${post.clubName}</div>
+                            <div class="post-time">${post.postTime}</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-title">${post.title}</div>
+                        <div class="post-description">${post.description}</div>
+                        <div class="post-tags">
+                            ${post.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-button ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+                            <span>${post.liked ? '❤️' : '🤍'}</span>
+                            <span>${post.likes}</span>
+                        </button>
+                        <button class="action-button" onclick="showComments(${post.id})">
+                            <span>💬</span>
+                            <span>${post.comments}</span>
+                        </button>
+                        <button class="action-button" onclick="sharePost(${post.id})">
+                            <span>🔗</span>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function toggleLike(postId) {
+            const post = clubPosts.find(p => p.id === postId);
+            if (post) {
+                post.liked = !post.liked;
+                post.likes += post.liked ? 1 : -1;
+                
+                // Update filtered posts if necessary
+                const filteredPost = filteredPosts.find(p => p.id === postId);
+                if (filteredPost) {
+                    filteredPost.liked = post.liked;
+                    filteredPost.likes = post.likes;
+                }
+                
+                renderPosts();
+            }
+        }
+        
+        function showComments(postId) {
+            alert(`Comments for post ${postId} - Feature coming soon!`);
+        }
+        
+        function sharePost(postId) {
+            const post = clubPosts.find(p => p.id === postId);
+            if (post) {
+                // Simple share functionality
+                if (navigator.share) {
+                    navigator.share({
+                        title: post.title,
+                        text: post.description,
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback: copy to clipboard
+                    navigator.clipboard.writeText(`${post.title}\n${post.description}`);
+                    alert('Post content copied to clipboard!');
+                }
+            }
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+        
+        function goHome() {
+            window.location.href = 'homepage.html';
+        }
+        
+        function logout() {
+            const modal = document.getElementById('logout-modal');
+            modal.style.display = 'flex';
+
+            document.getElementById('logout-yes').onclick = function() {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login-screen.html';
+            };
+
+            document.getElementById('logout-no').onclick = function() {
+                modal.style.display = 'none';
+            };
+
+            // Close modal when clicking outside
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+        
+        // Initialize page when loaded
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>

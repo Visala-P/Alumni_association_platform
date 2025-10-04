@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Association - Faculty Login Page</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jomhuria:wght@400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Jomhuria', serif;
+            background: linear-gradient(135deg, #000000 0%, #1A0000 50%, #DC2626 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 40px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 30;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .back-button::before {
+            content: "←";
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .main-container {
+            width: 384px;
+            height: 852px;
+            position: relative;
+            background: linear-gradient(135deg, #1A1A1A 0%, #000000 100%);
+            overflow: visible;
+            margin: 0 auto;
+        }
+        
+        .logo-image {
+            width: 268px;
+            height: 251px;
+            position: absolute;
+            left: 62.29px;
+            top: 47px;
+            background: url('./assets/images/kl logo_white 1.svg') center/contain no-repeat;
+            
+        }
+        
+        .form-card {
+            width: 356px;
+            height: 370px;
+            position: absolute;
+            left: 17px;
+            top: 314px;
+            background-color: rgba(180, 180, 180, 0.2);
+            margin-top: 5px;
+            padding-top: 0;
+            position: relative;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 10;
+        }
+        
+        .header-banner {
+            width: 356px;
+            height: 42px;
+            position: absolute;
+            left: 17px;
+            top: 279px;
+            border: 1px solid black;
+            background: url('./src/assets/images/login_header.svg') center/cover no-repeat;
+            background-color: #f0f0f0;
+        }
+        
+        .login-button {
+            width: 240px !important;
+            height: 44px !important;
+            position: absolute !important;
+            left: 76px !important;
+            top: 560px !important;
+            background: rgba(234, 219, 82, 0.5) !important;
+            border-radius: 20px !important;
+            box-shadow: 0px 4px 4px 0px rgba(255,232,117,0.20) !important;
+            border: 1px solid #EADB52 !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            z-index: 100 !important;
+        }
+        
+        .login-button:hover {
+            background: rgba(234, 219, 82, 0.7);
+            transform: translateY(-1px);
+        }
+        
+        .login-text {
+            color: #865B18 !important;
+            font-size: 36px !important;
+            font-family: 'Jomhuria' !important;
+            font-weight: 400 !important;
+            line-height: 1.2 !important;
+            text-align: center !important;
+            display: block !important;
+        }
+        
+        .register-link-container {
+            position: absolute;
+            left: 58px;
+            top: 602px;
+            padding: 10px;
+            z-index: 50;
+            visibility: visible;
+        }
+        
+        .register-link-text {
+            color: black;
+            font-size: 16px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.8px;
+        }
+        
+        .register-link-bold {
+            color: black;
+            font-size: 16px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .input-container {
+            width: 320px;
+            height: 64px;
+            position: absolute;
+            background: white !important;
+            background-color: #FFFFFF !important;
+            border-radius: 16px;
+            box-shadow: 0px 4px 4px 0px rgba(28,239,235,0.20);
+            border: 1px solid #1CEFEB;
+            padding: 10px;
+            display: flex !important;
+            align-items: center;
+            gap: 10px;
+            z-index: 20;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        
+        .email-input {
+            left: 38px;
+            top: 362px;
+        }
+        
+        .pin-input {
+            left: 38px;
+            top: 459px;
+        }
+        
+        .input-icon {
+            width: 20px;
+            height: 20px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .mail-icon {
+            background-image: url('./src/assets/images/register_page_images/mail_icon.svg?v=4') !important;
+        }
+        
+        .pin-icon {
+            background-image: url('./src/assets/images/register_page_images/pin-icon.svg?v=4') !important;
+        }
+        
+        .input-field {
+            flex: 1;
+            border: none;
+            outline: none;
+            color: #333333 !important;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: bold;
+            background: transparent;
+        }
+        
+        .input-field::placeholder {
+            color: #999999 !important;
+            font-weight: 500;
+        }
+        
+        .input-label {
+            position: absolute;
+            color: black;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+        
+        .email-label {
+            left: 38px;
+            top: 340px;
+        }
+        
+        .pin-label {
+            left: 38px;
+            top: 437px;
+        }
+        
+        .eye-icon {
+            width: 20px !important;
+            height: 20px !important;
+            background-size: contain !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            display: block !important;
+            min-width: 20px !important;
+            min-height: 20px !important;
+        }
+        
+        .closed-eye-icon {
+            background-image: url('./src/assets/images/register_page_images/closed_eye_icon.svg?v=6') !important;
+            background-size: contain !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            width: 20px !important;
+            height: 20px !important;
+        }
+        
+        .open-eye-icon {
+            background-image: url('./src/assets/images/register_page_images/opened_eye_icon.svg?v=6') !important;
+            background-size: contain !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            width: 20px !important;
+            height: 20px !important;
+        }
+        
+        /* Custom Modal Styles */
+        .custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        
+        .custom-modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 100%);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+        
+        .modal-title {
+            color: #DC2626;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .modal-message {
+            color: #FFFFFF;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .modal-button {
+            background: linear-gradient(135deg, #DC2626, #B91C1C);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .modal-button:hover {
+            background: linear-gradient(135deg, #B91C1C, #991B1B);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <button class="back-button" onclick="goBack()" title="Back to Login Selection"></button>
+        
+        <!-- Custom Modal -->
+        <div class="custom-modal" id="customModal">
+            <div class="modal-content">
+                <div class="modal-title" id="modalTitle">Alert</div>
+                <div class="modal-message" id="modalMessage"></div>
+                <button class="modal-button" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+        
+        <div class="logo-image"></div>
+        
+        <div class="form-card"></div>
+        
+        <div class="header-banner"></div>
+        
+        <form onsubmit="handleLogin(event)">
+            <div class="input-container email-input">
+                <div class="input-icon mail-icon"></div>
+                <input 
+                    type="email" 
+                    class="input-field" 
+                    placeholder="faculty.name@kluniversity.in"
+                    id="facultyEmail"
+                    pattern=".*@kluniversity\.in$"
+                    title="Must be a valid KL University faculty email ending with @kluniversity.in"
+                    required
+                />
+            </div>
+            
+            <div class="input-container pin-input">
+                <div class="input-icon pin-icon"></div>
+                <input 
+                    type="password" 
+                    class="input-field" 
+                    placeholder="6 digit pin"
+                    id="loginPin"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    required
+                />
+                <div class="eye-icon closed-eye-icon" id="loginPin-eye" onclick="togglePassword('loginPin')"></div>
+            </div>
+            
+            <button type="submit" class="login-button">
+                <span class="login-text">LOGIN</span>
+            </button>
+        </form>
+        
+        <div class="register-link-container">
+            <span class="register-link-text">Don't have an Account?</span>
+            <span class="register-link-bold" onclick="goToRegister()"> Register</span>
+        </div>
+    </div>
+    
+    <script>
+        function goBack() {
+            window.location.href = 'login-screen.html';
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const facultyEmail = document.getElementById('facultyEmail').value;
+            const loginPin = document.getElementById('loginPin').value;
+            
+            if (!facultyEmail || !loginPin) {
+                showModal('Incomplete Login', 'Please fill in all fields');
+                return;
+            }
+            
+            // Check if email is in correct faculty format
+            if (!facultyEmail.endsWith('@kluniversity.in')) {
+                showModal('Invalid Email', 'Email must be a valid KL University faculty email ending with @kluniversity.in');
+                return;
+            }
+            
+            if (loginPin.length !== 6 || !/^\d{6}$/.test(loginPin)) {
+                showModal('Invalid PIN', 'Pin must be exactly 6 digits');
+                return;
+            }
+            
+            showModal('Login Successful', `Login successful for Faculty: ${facultyEmail}`);
+            console.log('Faculty login:', { facultyEmail, pin: '***' });
+            
+            // Store user data for dashboard
+            const userData = {
+                name: 'Dr. Sarah Wilson',
+                email: facultyEmail,
+                role: 'Faculty',
+                graduationYear: 'Faculty Member'
+            };
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            
+            setTimeout(() => {
+                showModal('Welcome', 'Welcome to Alumni Association Platform!');
+                setTimeout(() => window.location.href = 'homepage.html', 2000);
+            }, 1000);
+        }
+        
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const eyeIcon = document.getElementById(fieldId + '-eye');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                eyeIcon.classList.remove('closed-eye-icon');
+                eyeIcon.classList.add('open-eye-icon');
+            } else {
+                field.type = 'password';
+                eyeIcon.classList.remove('open-eye-icon');
+                eyeIcon.classList.add('closed-eye-icon');
+            }
+        }
+        
+        function goToRegister() {
+            window.location.href = 'faculty_register.html';
+        }
+        
+        // Restrict PIN input to numbers only
+        const loginPinInput = document.getElementById('loginPin');
+        
+        loginPinInput.addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 6) {
+                this.value = this.value.slice(0, 6);
+            }
+        });
+        
+        // General input field styling
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value.trim() === '') {
+                    this.style.borderColor = 'rgba(255, 0, 0, 0.5)';
+                } else {
+                    this.style.borderColor = 'rgba(0, 255, 0, 0.5)';
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                this.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            });
+        });
+        
+        // Custom Modal Functions
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('customModal').classList.add('show');
+        }
+        
+        function closeModal() {
+            document.getElementById('customModal').classList.remove('show');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('customModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

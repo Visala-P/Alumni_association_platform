@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KL University Alumni Association - Web Platform</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jomhuria:wght@400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1A0000 50%, #DC2626 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .welcome-container {
+            text-align: center;
+            color: #DC2626;
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid #DC2626;
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: #DC2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        .title {
+            font-family: 'Jomhuria', serif;
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 15px;
+            color: rgb(197, 190, 190);
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: white;
+            opacity: 0.9;
+        }
+        
+        .description {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            color: #DC2626;
+            opacity: 0.7;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #DC2626, #B91C1C);
+            color: #000000;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: 2px solid #DC2626;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+            background: linear-gradient(135deg, #B91C1C, #DC2626);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature {
+            background: rgba(220, 38, 38, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #DC2626;
+        }
+        
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #DC2626;
+        }
+        
+        .feature-description {
+            font-size: 14px;
+            color: #DC2626;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            
+            .title {
+                font-size: 36px;
+            }
+            
+            .subtitle {
+                font-size: 20px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="logo">KL</div>
+        <h1 class="title">KL University Alumni Association</h1>
+        <p class="subtitle">Professional Web Platform</p>
+        <p class="description">
+            Connect with fellow alumni, access exclusive resources, participate in discussions, 
+            and stay updated with university news and events. Join our thriving community of graduates 
+            making a difference worldwide.
+        </p>
+        
+        <a href="login-screen.html" class="cta-button">Enter Platform</a>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <h3 class="feature-title">Alumni Network</h3>
+                <p class="feature-description">Connect with thousands of graduates worldwide</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💼</div>
+                <h3 class="feature-title">Career Opportunities</h3>
+                <p class="feature-description">Access exclusive job postings and career guidance</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <h3 class="feature-title">Resources & Events</h3>
+                <p class="feature-description">Stay updated with university news and alumni events</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

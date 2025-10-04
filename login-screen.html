@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Association - Login Screen (Layer 1)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jomhuria:wght@400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Jomhuria', serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 393px;
+            height: 852px;
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .background-image {
+            position: absolute;
+            width: 420px; /* screenWidth * 1.7 */
+            height: 852px;
+            left: -20px; /* -screenWidth * 0.25 */
+            top: 0;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('./assets/images/aap_f1_Bg.png');
+            background-size: cover;
+            background-position: 50% 45%;
+            background-repeat: no-repeat;
+            
+        }
+        
+        .content-container {
+            position: relative;
+            z-index: 1;
+            padding: 0 19px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 116px;
+    margin-bottom: 50px;
+}
+
+.logo {
+    width: 267px;
+    height: 111px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* Optimized for SVG - vector graphics */
+    image-rendering: auto;
+    background-color: transparent;
+    /* SVG specific optimizations */
+    shape-rendering: geometricPrecision;
+}
+
+        .login-card {
+            width: 356px; /* screenWidth - 38 */
+            height: 423px;
+            background-color: rgba(180, 180, 180, 0.2);
+            margin-top: 5px;
+            padding-top: 0;
+            position: relative;
+            border-radius: 12px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .header-banner {
+            width: 354px;
+            height: 47px;
+            background: url('./assets/images/login_header.svg') no-repeat center;
+            background-size: cover;
+            margin-bottom: 30px;
+            border-radius: 12px 12px 0 0;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .login-as-title {
+            font-size: 48px;
+            font-family: 'Jomhuria', serif;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.75);
+            text-align: center;
+            line-height: 56px;
+            margin-bottom: 40px;
+        }
+        
+        .options-container {
+            padding: 0 57px;
+        }
+        
+        .user-type-button {
+            width: 240px;
+            height: 44px;
+            border-radius: 8px;
+            border: 2px solid #D4AF37;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.1);
+        }
+        
+        .user-type-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
+            border-color: #FFD700;
+        }
+        
+        .user-type-button:first-child {
+            margin-bottom: 16px;
+        }
+        
+        .user-type-button.student {
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+        }
+        
+        .user-type-button.faculty {
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+        }
+        
+        .user-type-button.alumni {
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+        }
+        
+        .button-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            width: 100%;
+            position: relative;
+        }
+        
+        .icon-container {
+            width: 32px;
+            height: 32px;
+            position: absolute;
+            left: 20px;
+            flex-shrink: 0;
+        }
+        
+        .icon-image {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+        
+        .student .icon-image {
+            filter: brightness(0) saturate(100%);
+        }
+        
+        .alumni .icon-image {
+            filter: brightness(0) saturate(100%);
+        }
+        
+        .user-type-label {
+            font-size: 32px;
+            font-family: 'Jomhuria', serif;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 1);
+            line-height: 38px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 100%;
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                width: 100%;
+                height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="background-image"></div>
+        <div class="content-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="./src/assets/images/kl logo_white 1.svg" alt="KL University Logo" />
+                </div>
+            </div>
+            
+            <div class="login-card">
+                <div class="header-banner"></div>
+                <h1 class="login-as-title">LOGIN AS</h1>
+                
+                <div class="options-container">
+                    <button class="user-type-button student" onclick="window.location.href='student_login.html'">
+                        <div class="button-content">
+                            <div class="icon-container">
+                                <img src="./assets/images/icons/student_icon.png" alt="Student" class="icon-image" />
+                            </div>
+                            <span class="user-type-label">STUDENT</span>
+                        </div>
+                    </button>
+                    
+                    <button class="user-type-button faculty" onclick="window.location.href='faculty_login.html'">
+                        <div class="button-content">
+                            <div class="icon-container">
+                                <img src="./assets/images/icons/faculty_icon.png" alt="Faculty" class="icon-image" />
+                            </div>
+                            <span class="user-type-label">FACULTY</span>
+                        </div>
+                    </button>
+                    
+                    <button class="user-type-button alumni" onclick="selectOption('alumni')">
+                        <div class="button-content">
+                            <div class="icon-container">
+                                <img src="./assets/images/icons/alumni_icon.png" alt="Alumni" class="icon-image" />
+                            </div>
+                            <span class="user-type-label">ALUMNI</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function selectOption(type) {
+            console.log(`User selected: ${type}`);
+            
+            // Direct navigation for each type
+            if (type === 'student') {
+                window.location.assign('student_login.html');
+            } else if (type === 'faculty') {
+                alert('Faculty login - Layer 3 (coming soon)');
+            } else if (type === 'alumni') {
+                window.location.href = 'alumni_login.html';
+            } else {
+                alert(`Selected: ${type}`);
+            }
+        }
+        
+        // Add some interactive feedback
+        document.querySelectorAll('.option-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Create ripple effect
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.left = (e.clientX - e.target.offsetLeft) + 'px';
+                ripple.style.top = (e.clientY - e.target.offsetTop) + 'px';
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+    
+    <style>
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>

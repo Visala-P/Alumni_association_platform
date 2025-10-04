@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Cabins - KL University Alumni</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1A0000 50%, #DC2626 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .main-container {
+            width: 384px;
+            height: 852px;
+            position: relative;
+            background: #ffffff;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #DC143C, #220606);
+            position: relative;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(to left, rgba(255, 255, 255, 0.3), transparent);
+            pointer-events: none;
+        }
+        
+        .back-button {
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-button img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+        }
+        
+        .header-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+        
+        .header-logo {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+        
+        .header-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Sidebar Icon (Menu Button) */
+        .sidebar-icon {
+            position: absolute;
+            top: 100px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 1000;
+            border-radius: 10px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-icon:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.05);
+        }
+        
+        .sidebar-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Sidebar Close Button */
+        .sidebar-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 4px;
+            opacity: 1;
+        }
+        
+        .sidebar-close img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: absolute;
+            left: -100%;
+            top: 90px;
+            width: 240px;
+            height: 760px;
+            background: rgba(9, 2, 2, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .sidebar.open {
+            left: 0;
+        }
+        
+        .sidebar-header {
+            padding: 50px 18px 20px;
+            
+        }
+        
+        .sidebar-title {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.2;
+        }
+        
+        .sidebar-title .me {
+            color: #fa1515;
+            opacity: 0.8;
+        }
+        
+        .sidebar-title .nu {
+            color: white;
+        }
+        
+        /* Sidebar Menu */
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 24px;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #d4d4d8;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.2;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .menu-item:hover {
+            color: white;
+        }
+        
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        
+        .menu-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .menu-text {
+            opacity: 1;
+            white-space: nowrap;
+        }
+        
+        /* Sidebar Home Button */
+        .sidebar-home {
+            position: absolute;
+            bottom: 90px;
+            left: 18px;
+            right: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 15px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: rgba(220, 20, 60, 0.1);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+        }
+        
+        .sidebar-home:hover {
+            background: rgba(220, 20, 60, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .home-text {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+        
+        /* Sidebar Logout */
+        .sidebar-logout {
+            position: absolute;
+            bottom: 30px;
+            left: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            background: transparent;
+            border: none;
+            outline: none;
+        }
+        
+        .sidebar-logout:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .sidebar-logout:active {
+            transform: translateY(0);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .logout-icon {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .logout-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: filter 0.2s ease;
+        }
+        
+        .sidebar-logout:hover .logout-icon img {
+            filter: brightness(1.2);
+        }
+        
+        .logout-text {
+            color: #d4d4d8;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-logout:hover .logout-text {
+            color: white;
+        }
+        
+
+        /* Search Section */
+        .search-section {
+            width: 100%;
+            max-width: 340px;
+            margin: 120px auto 30px;
+        }
+
+        .search-title {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000000;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #FFD700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+        }
+
+        .search-button {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .search-button:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .search-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        /* Results Table */
+        .results-container {
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-container.show {
+            display: block;
+        }
+
+        .results-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .faculty-table {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faculty-table th,
+        .faculty-table td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+
+        .faculty-table th {
+            background: rgba(220, 20, 60, 0.2);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+        }
+
+        .faculty-table td {
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        .faculty-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .faculty-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .no-results {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading {
+            text-align: center;
+            color: #FFD700;
+            padding: 20px;
+            font-weight: 500;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% {
+                color: rgba(255, 215, 0, 0);
+                text-shadow: 0.25em 0 0 rgba(255, 215, 0, 0),
+                           0.5em 0 0 rgba(255, 215, 0, 0);
+            }
+            40% {
+                color: #FFD700;
+                text-shadow: 0.25em 0 0 rgba(255, 215, 0, 0),
+                           0.5em 0 0 rgba(255, 215, 0, 0);
+            }
+            60% {
+                text-shadow: 0.25em 0 0 #FFD700,
+                           0.5em 0 0 rgba(255, 215, 0, 0);
+            }
+            80%, 100% {
+                text-shadow: 0.25em 0 0 #FFD700,
+                           0.5em 0 0 #FFD700;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Icon (Menu Button) -->
+        <div class="sidebar-icon" onclick="toggleSidebar()">
+            <img id="sidebarIcon" src="src/assets/images/student_page_images/sidebar.svg" alt="Menu">
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-close" onclick="closeSidebar()">
+                <img src="src/assets/images/student_page_images/opened_sidebar.svg" alt="Close">
+            </div>
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <span class="me">Me</span><span class="nu">nu</span>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <div class="menu-item" onclick="showSection('forum')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/public_forum_icon.svg" alt="Public Forum">
+                        </div>
+                        <span class="menu-text">Public Forum</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="menu-item" onclick="showSection('announcements')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/announcements_icon.svg" alt="Announcements">
+                        </div>
+                        <span class="menu-text">Announcements</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="menu-item" onclick="showSection('updates')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/updates_icon.svg" alt="Updates">
+                        </div>
+                        <span class="menu-text">Updates</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="menu-item" onclick="showSection('club-updates')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/club_icon.svg" alt="Club Updates">
+                        </div>
+                        <span class="menu-text">Club Updates</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="menu-item" onclick="showSection('faculty-cabins')">
+                        <div class="menu-icon">
+                            <img src="src/assets/images/student_page_images/faculty_cabin_icon.svg" alt="Faculty Cabins">
+                        </div>
+                        <span class="menu-text">Faculty Cabins</span>
+                    </div>
+                </li>
+            </ul>
+            
+            <!-- Home Button -->
+            <div class="sidebar-home" onclick="goHome()">
+                <span class="home-text">🏠 Back to Home</span>
+            </div>
+            
+            <div class="sidebar-logout" onclick="logout()">
+                <div class="logout-icon">
+                    <img src="src/assets/images/student_page_images/logout_icon.svg" alt="Logout">
+                </div>
+                <span class="logout-text">Logout</span>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="back-button" onclick="goBack()">
+                    <img src="src/assets/images/student_page_images/back_arrow.svg" alt="Back">
+                </button>
+                <div class="header-title">Faculty Cabins</div>
+            </div>
+            <div class="header-logo">
+                <img src="src/assets/images/student_page_images/kl-logo.svg" alt="KL University">
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-title">Find Faculty Cabin</div>
+            <div class="search-container">
+                <div class="search-icon">👤</div>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput"
+                    placeholder="Type here.."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="search-button" onclick="searchFaculty()">
+                    🔍
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div class="results-container" id="resultsContainer">
+            <div class="results-title">Faculty Information</div>
+            <div id="tableContainer">
+                <!-- Table will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sidebar functionality
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.remove('open');
+        }
+
+        // Navigation functions
+        function showSection(section) {
+            closeSidebar();
+            
+            switch(section) {
+                case 'forum':
+                    window.location.href = 'public_forum.html';
+                    break;
+                case 'announcements':
+                    window.location.href = 'announcements.html';
+                    break;
+                case 'updates':
+                    window.location.href = 'updates.html';
+                    break;
+                case 'club-updates':
+                    window.location.href = 'club_updates_page.html';
+                    break;
+                case 'faculty-cabins':
+                    // Already on faculty cabins page
+                    break;
+            }
+        }
+
+        function goHome() {
+            window.location.href = 'homepage.html';
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        function logout() {
+            // Clear any stored user data
+            localStorage.removeItem('userData');
+            // Redirect to login
+            window.location.href = 'login.html';
+        }
+
+        // Sample faculty data
+        const facultyData = [
+            { name: "Dr. John Smith", id: "FAC001", cabin: "A-101" },
+            { name: "Prof. Sarah Johnson", id: "FAC002", cabin: "B-205" },
+            { name: "Dr. Michael Brown", id: "FAC003", cabin: "C-301" },
+            { name: "Prof. Emily Davis", id: "FAC004", cabin: "A-102" },
+            { name: "Dr. David Wilson", id: "FAC005", cabin: "B-206" },
+            { name: "Prof. Lisa Anderson", id: "FAC006", cabin: "C-302" },
+            { name: "Dr. Robert Taylor", id: "FAC007", cabin: "A-103" },
+            { name: "Prof. Jennifer Martinez", id: "FAC008", cabin: "B-207" },
+            { name: "Dr. Christopher Lee", id: "FAC009", cabin: "C-303" },
+            { name: "Prof. Amanda White", id: "FAC010", cabin: "A-104" },
+            { name: "Dr. James Garcia", id: "FAC011", cabin: "B-208" },
+            { name: "Prof. Michelle Rodriguez", id: "FAC012", cabin: "C-304" },
+            { name: "Dr. William Thompson", id: "FAC013", cabin: "A-105" },
+            { name: "Prof. Susan Clark", id: "FAC014", cabin: "B-209" },
+            { name: "Dr. Daniel Lewis", id: "FAC015", cabin: "C-305" },
+            { name: "Prof. Karen Walker", id: "FAC016", cabin: "A-106" },
+            { name: "Dr. Mark Hall", id: "FAC017", cabin: "B-210" },
+            { name: "Prof. Laura Allen", id: "FAC018", cabin: "C-306" },
+            { name: "Dr. Thomas Young", id: "FAC019", cabin: "A-107" },
+            { name: "Prof. Nancy King", id: "FAC020", cabin: "B-211" }
+        ];
+
+        function searchFaculty() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            const resultsContainer = document.getElementById('resultsContainer');
+            const tableContainer = document.getElementById('tableContainer');
+
+            if (!searchTerm) {
+                resultsContainer.classList.remove('show');
+                return;
+            }
+
+            // Show loading
+            tableContainer.innerHTML = '<div class="loading">Searching faculty</div>';
+            resultsContainer.classList.add('show');
+
+            // Simulate API call delay
+            setTimeout(() => {
+                // Search faculty by name or ID
+                const results = facultyData.filter(faculty => 
+                    faculty.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    faculty.id.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+
+                displayResults(results);
+            }, 800);
+        }
+
+        function displayResults(results) {
+            const tableContainer = document.getElementById('tableContainer');
+
+            if (results.length === 0) {
+                tableContainer.innerHTML = '<div class="no-results">No faculty found matching your search.</div>';
+                return;
+            }
+
+            let tableHTML = `
+                <table class="faculty-table">
+                    <thead>
+                        <tr>
+                            <th>Faculty Name</th>
+                            <th>Faculty ID</th>
+                            <th>Cabin No</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            results.forEach(faculty => {
+                tableHTML += `
+                    <tr>
+                        <td>${faculty.name}</td>
+                        <td>${faculty.id}</td>
+                        <td>${faculty.cabin}</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            tableContainer.innerHTML = tableHTML;
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                searchFaculty();
+            }
+        }
+
+        // Auto-focus on search input when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('searchInput').focus();
+        });
+    </script>
+</body>
+</html>

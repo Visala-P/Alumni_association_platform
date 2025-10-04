@@ -1,0 +1,30 @@
+# Miscellaneous
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.history
+.svn/
+
+# IDE related
+.idea/
+.vscode/
+
+# Python related
+.venv/
+__pycache__/
+*.pyc
+
+# Web development
+node_modules/
+npm-debug.log
+.env
+
+# Build artifacts
+/build/
+/dist/
+
+# Backup files
+*.bak
+*~

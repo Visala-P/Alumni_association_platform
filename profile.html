@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>My Profile - Alumni Association</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            height: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            /* Hide scrollbar */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* Internet Explorer 10+ */
+        }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            overflow-x: hidden;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Hide scrollbar */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* Internet Explorer 10+ */
+        }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: absolute;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.98), rgba(20, 20, 20, 0.99));
+            margin: 80px auto 20px;
+            padding: 25px;
+            border: 1px solid rgba(220, 20, 60, 0.4);
+            border-radius: 20px;
+            width: 85%;
+            max-width: 340px;
+            color: #FFFFFF;
+            position: relative;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            max-height: calc(100% - 120px);
+            overflow-y: auto;
+            /* Hide scrollbar */
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .modal-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #dc143c;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(220, 20, 60, 0.2);
+            color: #FFFFFF;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+            border-radius: 10px;
+            color: #FFFFFF;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #dc143c;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #dc143c, #8b0000);
+            color: #DC2626;
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.4);
+        }
+
+        .modal-btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .avatar-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .avatar-preview {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #dc143c, #8b0000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFFFFF;
+            border: 3px solid rgba(220, 20, 60, 0.3);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            background: rgba(220, 20, 60, 0.2);
+            color: #dc143c;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .file-label:hover {
+            background: rgba(220, 20, 60, 0.3);
+        }
+
+        .warning-text {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .success-text {
+            color: #4ade80;
+            font-size: 14px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(74, 222, 128, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #4ade80;
+        }
+
+        .password-strength {
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        .strength-weak { color: #ff6b6b; }
+        .strength-medium { color: #fbbf24; }
+        .strength-strong { color: #4ade80; }
+
+        .main-container {
+            width: 393px;
+            height: 852px;
+            position: relative;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-radius: 25px;
+            border: 1px solid rgba(220, 20, 60, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            /* Hide scrollbar */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* Internet Explorer 10+ */
+        }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .main-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Header Styles */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(20, 20, 20, 0.98));
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(220, 20, 60, 0.3);
+            border-radius: 25px 25px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-button {
+            background: rgba(220, 20, 60, 0.2);
+            border: none;
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: rgba(220, 20, 60, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .back-button img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .header-title {
+            color: #FFFFFF;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .header-logo img {
+            width: 55px;
+            height: 55px;
+            filter: brightness(1.2) contrast(1.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-logo:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.4) contrast(1.2);
+        }
+
+
+
+
+
+        /* Profile Content */
+        .profile-content {
+            padding: 100px 20px 20px;
+            color: #FFFFFF;
+            height: calc(100% - 30px);
+            overflow-y: auto;
+            /* Hide scrollbar */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* Internet Explorer 10+ */
+        }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .profile-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #dc143c, #8b0000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 auto 20px;
+            border: 4px solid rgba(220, 20, 60, 0.3);
+            position: relative;
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 36px;
+            height: 36px;
+            background: #dc143c;
+            border-radius: 50%;
+            border: 3px solid #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-edit:hover {
+            transform: scale(1.1);
+        }
+
+        .avatar-edit::before {
+            content: "✎";
+            color: #FFFFFF;
+            font-size: 16px;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(220, 20, 60, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #dc143c;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+        }
+
+        /* Profile Sections */
+        .profile-section {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            overflow: visible;
+            border: 1px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .section-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edit-button {
+            background: rgba(220, 20, 60, 0.2);
+            color: #dc143c;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .edit-button:hover {
+            background: rgba(220, 20, 60, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .section-content {
+            padding: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.1);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #FFFFFF;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            padding: 30px 0 40px 0;
+            margin-top: 20px;
+        }
+
+        .action-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #dc143c, #8b0000);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 20, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(220, 20, 60, 0.1);
+            color: #FFFFFF;
+            border: 1px solid rgba(220, 20, 60, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(220, 20, 60, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: rgba(255, 107, 107, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-content > * {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .profile-content > *:nth-child(2) { animation-delay: 0.1s; }
+        .profile-content > *:nth-child(3) { animation-delay: 0.2s; }
+        .profile-content > *:nth-child(4) { animation-delay: 0.3s; }
+        .profile-content > *:nth-child(5) { animation-delay: 0.4s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 420px) {
+            body {
+                padding: 20px;
+            }
+            
+            .main-container {
+                width: calc(100vw - 40px);
+                max-width: 393px;
+                height: calc(100vh - 40px);
+                max-height: 852px;
+            }
+            
+            .profile-content {
+                padding: 100px 15px 30px;
+            }
+            
+            .action-buttons {
+                padding: 30px 0 40px 0;
+            }
+        }
+        
+        @media (max-height: 900px) {
+            .main-container {
+                height: calc(100vh - 40px);
+                max-height: 852px;
+            }
+        }
+
+        /* Ensure proper scrolling for 852px height */
+        @media (max-height: 852px) {
+            .profile-header {
+                margin-bottom: 25px;
+            }
+            
+            .profile-stats {
+                margin-bottom: 25px;
+            }
+            
+            .profile-section {
+                margin-bottom: 20px;
+            }
+            
+            .action-buttons {
+                padding: 20px 0 30px 0;
+            }
+        }
+        
+        @media (min-height: 852px) {
+            .main-container {
+                min-height: 852px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="back-button" onclick="goBack()">
+                    <img src="src/assets/images/student_page_images/back_arrow.svg" alt="Back">
+                </button>
+                <div class="header-title">My Profile</div>
+            </div>
+            <div class="header-logo">
+                <img src="src/assets/images/student_page_images/kl-logo.svg" alt="KL University">
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar-large" id="profileAvatarLarge">
+                    JS
+                    <div class="avatar-edit" onclick="editAvatar()"></div>
+                </div>
+                <div class="profile-name" id="profileNameDisplay">John Smith</div>
+                <div class="profile-role" id="profileRoleDisplay">Alumni • Class of 2020</div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="connectionsCount">127</span>
+                        <div class="stat-label">Connections</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="postsCount">45</span>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="eventsCount">12</span>
+                        <div class="stat-label">Events</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        👤 Personal Information
+                    </div>
+                    <button class="edit-button" onclick="editPersonalInfo()">Edit</button>
+                </div>
+                <div class="section-content">
+                    <div class="info-item">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value" id="fullName">John Smith</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email</span>
+                        <span class="info-value" id="email">john.smith@example.com</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value" id="phone">+91 9876543210</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Date of Birth</span>
+                        <span class="info-value" id="dateOfBirth">January 15, 1998</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Information -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        🎓 Academic Information
+                    </div>
+                    <button class="edit-button" onclick="editAcademicInfo()">Edit</button>
+                </div>
+                <div class="section-content">
+                    <div class="info-item">
+                        <span class="info-label">Course</span>
+                        <span class="info-value" id="course">Computer Science Engineering</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Graduation Year</span>
+                        <span class="info-value" id="graduationYear">2020</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Roll Number</span>
+                        <span class="info-value" id="rollNumber">18001A0501</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">CGPA</span>
+                        <span class="info-value" id="cgpa">8.75</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Information -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        💼 Professional Information
+                    </div>
+                    <button class="edit-button" onclick="editProfessionalInfo()">Edit</button>
+                </div>
+                <div class="section-content">
+                    <div class="info-item">
+                        <span class="info-label">Current Company</span>
+                        <span class="info-value" id="company">Google Inc.</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Position</span>
+                        <span class="info-value" id="position">Software Engineer</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Experience</span>
+                        <span class="info-value" id="experience">4 Years</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Location</span>
+                        <span class="info-value" id="location">Bangalore, India</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        📧 Contact & Social
+                    </div>
+                    <button class="edit-button" onclick="editContactInfo()">Edit</button>
+                </div>
+                <div class="section-content">
+                    <div class="info-item">
+                        <span class="info-label">LinkedIn</span>
+                        <span class="info-value" id="linkedin">linkedin.com/in/johnsmith</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">GitHub</span>
+                        <span class="info-value" id="github">github.com/johnsmith</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Address</span>
+                        <span class="info-value" id="address">123 Tech Park, Bangalore</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-button btn-secondary" onclick="changePassword()">
+                    🔒 Change Password
+                </button>
+                <button class="action-button btn-secondary" onclick="privacySettings()">
+                    🛡️ Privacy Settings
+                </button>
+                <button class="action-button btn-danger" onclick="deleteAccount()">
+                    🗑️ Delete Account
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Avatar Edit Modal -->
+    <div id="avatarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Avatar</h3>
+                <button class="modal-close" onclick="closeModal('avatarModal')">&times;</button>
+            </div>
+            <div class="avatar-upload">
+                <div id="avatarPreview" class="avatar-preview">JS</div>
+                <input type="file" id="avatarFileInput" class="file-input" accept="image/*" onchange="handleAvatarUpload()">
+                <label for="avatarFileInput" class="file-label">Choose Image</label>
+                <p style="font-size: 12px; color: rgba(255,255,255,0.6);">Recommended: Square image, max 2MB</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('avatarModal')">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="saveAvatar()">Save Avatar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal Information Edit Modal -->
+    <div id="personalInfoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Personal Information</h3>
+                <button class="modal-close" onclick="closeModal('personalInfoModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="editFullName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" id="editEmail" class="form-input" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input type="tel" id="editPhone" class="form-input" placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" id="editDateOfBirth" class="form-input">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('personalInfoModal')">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="savePersonalInfo()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Information Edit Modal -->
+    <div id="academicInfoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Academic Information</h3>
+                <button class="modal-close" onclick="closeModal('academicInfoModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Course</label>
+                <input type="text" id="editCourse" class="form-input" placeholder="Enter your course">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Graduation Year</label>
+                <input type="number" id="editGraduationYear" class="form-input" placeholder="Enter graduation year">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Roll Number</label>
+                <input type="text" id="editRollNumber" class="form-input" placeholder="Enter your roll number">
+            </div>
+            <div class="form-group">
+                <label class="form-label">CGPA</label>
+                <input type="number" step="0.01" id="editCgpa" class="form-input" placeholder="Enter your CGPA">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('academicInfoModal')">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="saveAcademicInfo()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional Information Edit Modal -->
+    <div id="professionalInfoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Professional Information</h3>
+                <button class="modal-close" onclick="closeModal('professionalInfoModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Current Company</label>
+                <input type="text" id="editCompany" class="form-input" placeholder="Enter your company name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Position</label>
+                <input type="text" id="editPosition" class="form-input" placeholder="Enter your position">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Experience</label>
+                <input type="text" id="editExperience" class="form-input" placeholder="Enter your experience">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Location</label>
+                <input type="text" id="editLocation" class="form-input" placeholder="Enter your location">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('professionalInfoModal')">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="saveProfessionalInfo()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Information Edit Modal -->
+    <div id="contactInfoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Contact & Social</h3>
+                <button class="modal-close" onclick="closeModal('contactInfoModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">LinkedIn</label>
+                <input type="text" id="editLinkedin" class="form-input" placeholder="Enter your LinkedIn profile">
+            </div>
+            <div class="form-group">
+                <label class="form-label">GitHub</label>
+                <input type="text" id="editGithub" class="form-input" placeholder="Enter your GitHub profile">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Address</label>
+                <input type="text" id="editAddress" class="form-input" placeholder="Enter your address">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('contactInfoModal')">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="saveContactInfo()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Change Password</h3>
+                <button class="modal-close" onclick="closeModal('changePasswordModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Current Password</label>
+                <input type="password" id="currentPassword" class="form-input" placeholder="Enter current password">
+            </div>
+            <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input type="password" id="newPassword" class="form-input" placeholder="Enter new password" oninput="checkPasswordStrength()">
+                <div id="passwordStrength" class="password-strength"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm new password">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('changePasswordModal')">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="savePassword()">Change Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Settings Modal -->
+    <div id="privacySettingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Privacy Settings</h3>
+                <button class="modal-close" onclick="closeModal('privacySettingsModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Profile Visibility</label>
+                <select id="profileVisibility" class="form-input">
+                    <option value="public">Public - Visible to all alumni</option>
+                    <option value="alumni">Alumni Only - Visible to verified alumni</option>
+                    <option value="private">Private - Only visible to you</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Contact Information Visibility</label>
+                <select id="contactVisibility" class="form-input">
+                    <option value="all">Show to all alumni</option>
+                    <option value="connections">Show to connections only</option>
+                    <option value="hidden">Keep hidden</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="emailNotifications" checked>
+                    <span class="form-label" style="margin: 0;">Receive email notifications</span>
+                </label>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('privacySettingsModal')">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="savePrivacySettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div id="deleteAccountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Delete Account</h3>
+                <button class="modal-close" onclick="closeModal('deleteAccountModal')">&times;</button>
+            </div>
+            <div class="warning-text">
+                ⚠️ This action is permanent and cannot be undone. All your data will be permanently deleted.
+            </div>
+            <div class="form-group">
+                <label class="form-label">Type "DELETE" to confirm</label>
+                <input type="text" id="deleteConfirmation" class="form-input" placeholder="Type DELETE to confirm">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('deleteAccountModal')">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="confirmDeleteAccount()" style="background: #ff6b6b;">Delete Account</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+
+
+        function goHome() {
+            window.location.href = 'homepage.html';
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        function logout() {
+            const modal = document.getElementById('logout-modal');
+            modal.style.display = 'flex';
+
+            document.getElementById('logout-yes').onclick = function() {
+                localStorage.removeItem('userData');
+                window.location.href = 'login.html';
+            };
+
+            document.getElementById('logout-no').onclick = function() {
+                modal.style.display = 'none';
+            };
+
+            // Close modal when clicking outside
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+
+        // Profile functions
+        function editAvatar() {
+            // Initialize avatar preview with current avatar or initials
+            const currentAvatar = document.getElementById('profileAvatarLarge');
+            const avatarPreview = document.getElementById('avatarPreview');
+            
+            if (currentAvatar.innerHTML.includes('<img')) {
+                // Copy current image to preview
+                const imgElement = currentAvatar.querySelector('img');
+                if (imgElement) {
+                    avatarPreview.innerHTML = `<img src="${imgElement.src}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                }
+            } else {
+                // Set current initials - get text content excluding edit button
+                const currentInitials = currentAvatar.childNodes[0].textContent.trim();
+                avatarPreview.textContent = currentInitials;
+            }
+            
+            openModal('avatarModal');
+        }
+
+        function handleAvatarUpload() {
+            const fileInput = document.getElementById('avatarFileInput');
+            const file = fileInput.files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Update avatar preview
+                    document.getElementById('avatarPreview').innerHTML = 
+                        `<img src="${e.target.result}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveAvatar() {
+            // In a real app, this would upload to server
+            const preview = document.getElementById('avatarPreview').innerHTML;
+            if (preview.includes('<img')) {
+                // Update with new image, maintaining the avatar edit button
+                const profileAvatarLarge = document.getElementById('profileAvatarLarge');
+                const editButton = profileAvatarLarge.querySelector('.avatar-edit');
+                profileAvatarLarge.innerHTML = preview.replace('80px', '120px');
+                if (editButton) {
+                    profileAvatarLarge.appendChild(editButton);
+                }
+                showSuccess('Avatar updated successfully!');
+            } else {
+                showError('Please select an image first.');
+                return;
+            }
+            closeModal('avatarModal');
+        }
+
+        function showSuccess(message) {
+            // Simple success notification - could be enhanced with a toast notification
+            alert('✅ ' + message);
+        }
+
+        function showError(message) {
+            // Simple error notification - could be enhanced with a toast notification
+            alert('❌ ' + message);
+        }
+
+        function editPersonalInfo() {
+            // Pre-fill form with current data
+            document.getElementById('editFullName').value = document.getElementById('fullName').textContent;
+            document.getElementById('editEmail').value = document.getElementById('email').textContent;
+            document.getElementById('editPhone').value = document.getElementById('phone').textContent;
+            document.getElementById('editDateOfBirth').value = convertDateFormat(document.getElementById('dateOfBirth').textContent);
+            openModal('personalInfoModal');
+        }
+
+        function editAcademicInfo() {
+            document.getElementById('editCourse').value = document.getElementById('course').textContent;
+            document.getElementById('editGraduationYear').value = document.getElementById('graduationYear').textContent;
+            document.getElementById('editRollNumber').value = document.getElementById('rollNumber').textContent;
+            document.getElementById('editCgpa').value = document.getElementById('cgpa').textContent;
+            openModal('academicInfoModal');
+        }
+
+        function editProfessionalInfo() {
+            document.getElementById('editCompany').value = document.getElementById('company').textContent;
+            document.getElementById('editPosition').value = document.getElementById('position').textContent;
+            document.getElementById('editExperience').value = document.getElementById('experience').textContent;
+            document.getElementById('editLocation').value = document.getElementById('location').textContent;
+            openModal('professionalInfoModal');
+        }
+
+        function editContactInfo() {
+            document.getElementById('editLinkedin').value = document.getElementById('linkedin').textContent;
+            document.getElementById('editGithub').value = document.getElementById('github').textContent;
+            document.getElementById('editAddress').value = document.getElementById('address').textContent;
+            openModal('contactInfoModal');
+        }
+
+        function convertDateFormat(dateStr) {
+            // Convert 'January 15, 1998' to '1998-01-15'
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return '';
+            return date.toISOString().split('T')[0];
+        }
+
+        function savePersonalInfo() {
+            const fullName = document.getElementById('editFullName').value;
+            const email = document.getElementById('editEmail').value;
+            const phone = document.getElementById('editPhone').value;
+            const dateOfBirth = document.getElementById('editDateOfBirth').value;
+
+            if (!fullName || !email || !phone || !dateOfBirth) {
+                showError('Please fill in all fields.');
+                return;
+            }
+
+            // Update display
+            document.getElementById('fullName').textContent = fullName;
+            document.getElementById('profileNameDisplay').textContent = fullName;
+            document.getElementById('email').textContent = email;
+            document.getElementById('phone').textContent = phone;
+            document.getElementById('dateOfBirth').textContent = new Date(dateOfBirth).toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+            // Update avatar initials
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase();
+            const profileAvatarLarge = document.getElementById('profileAvatarLarge');
+            
+            // Check if avatar has an image or just initials
+            if (profileAvatarLarge.innerHTML.includes('<img')) {
+                // Keep the image, don't change to initials
+            } else {
+                // Update initials - need to update the text node directly
+                const editButton = profileAvatarLarge.querySelector('.avatar-edit');
+                profileAvatarLarge.innerHTML = initials;
+                if (editButton) {
+                    profileAvatarLarge.appendChild(editButton);
+                }
+            }
+            
+            // Also update the modal preview avatar
+            const avatarPreview = document.getElementById('avatarPreview');
+            if (avatarPreview && !avatarPreview.innerHTML.includes('<img')) {
+                avatarPreview.textContent = initials;
+            }
+
+            // Update localStorage
+            updateUserData({ name: fullName, email: email });
+
+            closeModal('personalInfoModal');
+            showSuccess('Personal information updated successfully!');
+        }
+
+        function saveAcademicInfo() {
+            const course = document.getElementById('editCourse').value;
+            const graduationYear = document.getElementById('editGraduationYear').value;
+            const rollNumber = document.getElementById('editRollNumber').value;
+            const cgpa = document.getElementById('editCgpa').value;
+
+            if (!course || !graduationYear || !rollNumber || !cgpa) {
+                showError('Please fill in all fields.');
+                return;
+            }
+
+            document.getElementById('course').textContent = course;
+            document.getElementById('graduationYear').textContent = graduationYear;
+            document.getElementById('rollNumber').textContent = rollNumber;
+            document.getElementById('cgpa').textContent = cgpa;
+
+            updateUserData({ course: course, graduationYear: graduationYear });
+
+            closeModal('academicInfoModal');
+            showSuccess('Academic information updated successfully!');
+        }
+
+        function saveProfessionalInfo() {
+            const company = document.getElementById('editCompany').value;
+            const position = document.getElementById('editPosition').value;
+            const experience = document.getElementById('editExperience').value;
+            const location = document.getElementById('editLocation').value;
+
+            if (!company || !position || !experience || !location) {
+                showError('Please fill in all fields.');
+                return;
+            }
+
+            document.getElementById('company').textContent = company;
+            document.getElementById('position').textContent = position;
+            document.getElementById('experience').textContent = experience;
+            document.getElementById('location').textContent = location;
+
+            closeModal('professionalInfoModal');
+            showSuccess('Professional information updated successfully!');
+        }
+
+        function saveContactInfo() {
+            const linkedin = document.getElementById('editLinkedin').value;
+            const github = document.getElementById('editGithub').value;
+            const address = document.getElementById('editAddress').value;
+
+            if (!linkedin || !github || !address) {
+                showError('Please fill in all fields.');
+                return;
+            }
+
+            document.getElementById('linkedin').textContent = linkedin;
+            document.getElementById('github').textContent = github;
+            document.getElementById('address').textContent = address;
+
+            closeModal('contactInfoModal');
+            showSuccess('Contact information updated successfully!');
+        }
+
+        function updateUserData(newData) {
+            let userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            Object.assign(userData, newData);
+            localStorage.setItem('userData', JSON.stringify(userData));
+        }
+
+        function changePassword() {
+            openModal('changePasswordModal');
+        }
+
+        function privacySettings() {
+            openModal('privacySettingsModal');
+        }
+
+        function deleteAccount() {
+            openModal('deleteAccountModal');
+        }
+
+        function savePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showError('Please fill in all password fields.');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showError('New passwords do not match.');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                showError('Password must be at least 6 characters long.');
+                return;
+            }
+
+            // In a real app, this would verify current password and update on server
+            closeModal('changePasswordModal');
+            showSuccess('Password changed successfully!');
+            
+            // Clear form
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        function checkPasswordStrength() {
+            const password = document.getElementById('newPassword').value;
+            const strengthDiv = document.getElementById('passwordStrength');
+            
+            if (password.length === 0) {
+                strengthDiv.innerHTML = '';
+                return;
+            }
+            
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.match(/[a-z]/)) strength++;
+            if (password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+            
+            if (strength < 3) {
+                strengthDiv.innerHTML = '<span class="strength-weak">Weak password</span>';
+            } else if (strength < 4) {
+                strengthDiv.innerHTML = '<span class="strength-medium">Medium password</span>';
+            } else {
+                strengthDiv.innerHTML = '<span class="strength-strong">Strong password</span>';
+            }
+        }
+
+        function savePrivacySettings() {
+            const profileVisibility = document.getElementById('profileVisibility').value;
+            const contactVisibility = document.getElementById('contactVisibility').value;
+            const emailNotifications = document.getElementById('emailNotifications').checked;
+            
+            // In a real app, this would save to server
+            const privacyData = {
+                profileVisibility: profileVisibility,
+                contactVisibility: contactVisibility,
+                emailNotifications: emailNotifications
+            };
+            
+            localStorage.setItem('privacySettings', JSON.stringify(privacyData));
+            
+            closeModal('privacySettingsModal');
+            showSuccess('Privacy settings updated successfully!');
+        }
+
+        function confirmDeleteAccount() {
+            const confirmation = document.getElementById('deleteConfirmation').value;
+            
+            if (confirmation.toLowerCase() !== 'delete') {
+                showError('Please type "DELETE" to confirm account deletion.');
+                return;
+            }
+            
+            // In a real app, this would delete account on server
+            localStorage.removeItem('userData');
+            localStorage.removeItem('privacySettings');
+            
+            alert('Account deleted successfully. You will be redirected to the login page.');
+            window.location.href = 'login.html';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Prevent background scrolling when modal is open
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.querySelector('.profile-content').style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.querySelector('.profile-content').style.overflow = 'auto';
+        }
+
+        // Initialize profile from stored data
+        function initializeProfile() {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            
+            if (userData) {
+                // Update profile display
+                document.getElementById('profileNameDisplay').textContent = userData.name || 'User';
+                document.getElementById('fullName').textContent = userData.name || 'User';
+                document.getElementById('email').textContent = userData.email || 'user@example.com';
+                document.getElementById('graduationYear').textContent = userData.graduationYear || '2024';
+                document.getElementById('course').textContent = userData.course || 'Not specified';
+                
+                // Set role display
+                let roleText = userData.role || 'Alumni';
+                if (userData.role !== 'Faculty') {
+                    roleText += ` • Class of ${userData.graduationYear || '2024'}`;
+                }
+                document.getElementById('profileRoleDisplay').textContent = roleText;
+                
+                // Generate initials for avatar
+                const initials = userData.name ? userData.name.split(' ').map(n => n[0]).join('').toUpperCase() : 'U';
+                const profileAvatarLarge = document.getElementById('profileAvatarLarge');
+                const editButton = profileAvatarLarge.querySelector('.avatar-edit');
+                profileAvatarLarge.innerHTML = initials;
+                if (editButton) {
+                    profileAvatarLarge.appendChild(editButton);
+                }
+            }
+        }
+
+        // Function to manually update initials (for debugging)
+        function updateInitialsNow() {
+            const name = document.getElementById('fullName').textContent;
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+            const profileAvatarLarge = document.getElementById('profileAvatarLarge');
+            const editButton = profileAvatarLarge.querySelector('.avatar-edit');
+            profileAvatarLarge.innerHTML = initials;
+            if (editButton) {
+                profileAvatarLarge.appendChild(editButton);
+            }
+            console.log('Updated initials to:', initials, 'from name:', name);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProfile();
+            // Also update initials after a short delay to ensure DOM is ready
+            setTimeout(updateInitialsNow, 100);
+        });
+    </script>
+</body>
+</html>

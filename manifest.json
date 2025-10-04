@@ -1,0 +1,30 @@
+{
+  "name": "Alumni Association Platform",
+  "short_name": "Alumni App",
+  "description": "KL University Alumni Association Platform",
+  "start_url": "/login-screen.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#DC2626",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/images/kl logo_white 1.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "social"],
+  "lang": "en",
+  "scope": "/",
+  "screenshots": [
+    {
+      "src": "assets/images/screenshots/login-screen.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "prefer_related_applications": false
+}
